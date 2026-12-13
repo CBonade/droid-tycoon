@@ -185,7 +185,8 @@ export default function App() {
   const droids = view === 'needed' ? neededDroids : view === 'upNext' ? upNextDroids : sellDroids
 
   return (
-    <div className="min-h-screen bg-sw-void flex flex-col wide:h-[100dvh] wide:overflow-hidden">
+    <div className="min-h-screen bg-sw-void flex flex-col wide:h-[100dvh] wide:overflow-hidden"
+         style={{ paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}>
 
       {/* Header */}
       <header className="scanline-header border-b border-sw-border" style={{ paddingTop: 'env(safe-area-inset-top)' }}>

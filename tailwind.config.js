@@ -3,9 +3,11 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // Unfolded foldables and tablets. Sits above the widest phones and folded covers.
+      // Two-pane layout: 700px and up in any orientation (tablets), or 560px and up in landscape
+      // (an unfolded foldable held sideways). An unfolded iPhone Duo held upright is about 669px
+      // wide and gets the single-column layout; phones and folded covers stay below 560px upright.
       screens: {
-        wide: '560px',
+        wide: { raw: '(min-width: 700px), (min-width: 560px) and (orientation: landscape)' },
       },
       colors: {
         'sw-void':    '#0a0a14',

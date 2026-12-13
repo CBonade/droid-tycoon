@@ -195,6 +195,7 @@ export default function ReferenceDrawer({ open, onClose }) {
         className={`absolute bottom-0 left-0 right-0 max-h-[85vh] bg-sw-deep border-t border-sw-border
                     rounded-t-2xl flex flex-col transition-transform duration-300 ease-out
                     ${open ? 'translate-y-0' : 'translate-y-full'}`}
+        style={{ paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
       >
         <div className="flex justify-center pt-3 pb-1 flex-shrink-0">
           <div className="w-10 h-1 rounded-full bg-sw-border" />
