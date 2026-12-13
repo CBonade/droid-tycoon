@@ -18,6 +18,15 @@ function initials(name) {
   return name.replace(/[^A-Z0-9]/gi, '').slice(0, 3).toUpperCase()
 }
 
+// A fusion droid that is also a protocol droid (bay bonuses — see Reference)
+export function ProtocolChip() {
+  return (
+    <span className="px-1.5 py-0.5 rounded text-[8px] font-orbitron tracking-wider bg-indigo-400/15 border border-indigo-400/50 text-indigo-300">
+      PROTOCOL
+    </span>
+  )
+}
+
 function Tile({ name, size = 'w-9 h-9', ring = 'border-sw-border' }) {
   return (
     <div className={`relative ${size} flex-shrink-0 rounded-md overflow-hidden flex items-center justify-center
@@ -110,6 +119,7 @@ export default function FusionRecipes() {
               <div className="flex items-baseline gap-2">
                 <span className="font-orbitron text-[12px] font-bold text-teal-300 truncate">{r.output}</span>
                 <span className={`text-[10px] font-rajdhani font-semibold ${CLASS_COLOR[r.cls]}`}>{r.cls}</span>
+                {r.protocol && <ProtocolChip />}
               </div>
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1">
                 {groupInputs(r.inputs).map(([name, n], i) => (

@@ -31,7 +31,7 @@ export const FUSION_RECIPES = [
   { output: 'TOR-Q',    cls: 'Legendary', inputs: ['KT', 'KT', 'B2-RP'] },
   { output: 'AX-L',     cls: 'Mythic',    inputs: ['IG', 'IG', 'MPH'] },
   { output: 'MO-TRO',   cls: 'Mythic',    inputs: ['A-LT', 'A-LT', 'ECG'] },
-  { output: 'KL-NK',    cls: 'Mythic',    inputs: ['PZ', 'PZ', 'RIC'] },
+  { output: 'KL-NK',    cls: 'Mythic',    inputs: ['PZ', 'PZ', 'RIC'], protocol: true },
   { output: 'SKM-MR',   cls: 'Mythic',    inputs: ['A-LT', 'A-LT', 'SNOW MOUSE'] },
 ]
 

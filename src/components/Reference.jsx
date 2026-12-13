@@ -31,11 +31,71 @@ const CHIP_SELL_VALUES = {
 
 // Base-tier bay bonuses (%). Each tier multiplies them by its tier number: Base ×1 … Kyber ×8.
 const PROTOCOL_DROIDS = [
-  { name: 'SA-5', cls: 'Rare',      cps: 8,  crafting: 120 },
-  { name: 'LOM',  cls: 'Epic',      cps: 12, crafting: 180 },
-  { name: 'PZ',   cls: 'Legendary', cps: 16, crafting: 240 },
-  { name: 'TDA',  cls: 'Mythic',    cps: 20, crafting: 300 },
+  { name: 'SA-5',  cls: 'Rare',      cps: 8,  crafting: 120, source: 'World Mission Protocol Crates' },
+  { name: 'LOM',   cls: 'Epic',      cps: 12, crafting: 180, source: 'World Mission Protocol Crates' },
+  { name: 'PZ',    cls: 'Legendary', cps: 16, crafting: 240, source: 'World Mission Protocol Crates' },
+  { name: 'TDA',   cls: 'Mythic',    cps: 20, crafting: 300, source: 'World Mission Protocol Crates' },
+  { name: 'KL-NK', cls: 'Mythic',    cps: 25, crafting: 375, source: 'Fusion: 2× PZ + RIC' },
 ]
+
+// Iconic droids and their perk, from gonk.tools. Nova cost is the Nova Shop price in crystals.
+// An iconic's exclusive trait (if any) is looked up in SPECIAL_TRAITS by droid name.
+const ICONIC_DROIDS = [
+  { name: 'B2EMO',         type: 'Worker',    nova: 100,  perk: 'Double Scrap Credits and get 5 chips per salvage burst.' },
+  { name: 'DJ R-3X',       type: 'Worker',    nova: 100,  perk: 'Double World Mission progress.' },
+  { name: 'D-O',           type: 'Worker',    nova: 100,  perk: 'Halve Fusion time.' },
+  { name: 'BB-8',          type: 'Astromech', nova: 100,  perk: 'Get 100% more Upgrade Chips.' },
+  { name: 'CB-23',         type: 'Astromech', nova: 250,  perk: 'Unlock the secret Astromech mission.' },
+  { name: 'R2-D2',         type: 'Astromech', nova: 200,  perk: 'Get two crates from the R2-D2 mission.' },
+  { name: 'Chopper',       type: 'Astromech', nova: 100,  perk: 'Add 50% to Critical Chance and Critical Amount.' },
+  { name: 'Mister Bones',  type: 'Battle',    nova: 100,  perk: 'Double Companion damage.' },
+  { name: 'IG-11 Marshal', type: 'Battle',    nova: 100,  perk: 'Gain a shield while carrying a blueprint.' },
+  { name: 'WG-22',         type: 'Battle',    nova: 100,  perk: 'Double the Flawless chance.' },
+  { name: 'B1 MERCENARY',  type: 'Battle',    nova: null, perk: 'Double Cantina rewards.' },
+  { name: 'C-3PO',         type: 'Protocol',  nova: 200,  perk: 'Double the droid sell value.' },
+  { name: 'SCOURGE PRIME', type: 'Protocol',  nova: 100,  perk: 'Apply Hive Mind while working.' },
+]
+
+// Rollable droid traits, from gonk.tools. Values by trait rarity (Default/Gold/Diamond/Rainbow).
+// Slot says where the trait applies: the droid working (Worker, Astromech), as Companion, or at Fusion.
+const TRAITS = [
+  { name: 'Credit Per Second Multiplier', slot: 'Worker, Astromech', values: ['10%', '20%', '35%', '50%'] },
+  { name: 'Pickaxe Level',                slot: 'Companion',         values: ['2', '4', '6', '10'] },
+  { name: 'Health',                       slot: 'Companion',         values: ['50', '100', '150', '250'] },
+  { name: 'Crafting Speed',               slot: 'Companion',         values: ['5%', '10%', '15%', '25%'] },
+  { name: 'Critical Chance',              slot: 'Companion',         values: ['5%', '10%', '15%', '25%'] },
+  { name: 'Critical Amount',              slot: 'Companion',         values: ['10%', '20%', '30%', '50%'] },
+  { name: 'Upgrade Chip Bonus',           slot: 'Companion',         values: ['20%', '40%', '60%', '100%'] },
+  { name: 'Scrap Specialist',             slot: 'Companion',         values: ['10%', '20%', '30%', '50%'] },
+  { name: 'Fusion Expert',                slot: 'Companion',         values: ['20%', '40%', '70%', '100%'] },
+  { name: 'Mission Efficiency',           slot: 'Worker, Astromech', values: ['5%', '10%', '15%', '25%'] },
+  { name: 'Offline Earnings',             slot: 'Worker, Astromech', values: ['2%', '4%', '6%', '10%'] },
+]
+
+// Special traits have one fixed effect instead of rarity values. `slot` is a slot name
+// or, for an iconic's exclusive trait, that droid's name.
+const SPECIAL_TRAITS = [
+  { name: 'Passive Credits',      slot: 'Companion',     effect: 'Collect 25% of income every 5 seconds.' },
+  { name: 'Overclocked',          slot: 'Companion',     effect: 'Double the Companion bonus.' },
+  { name: 'Chip Finder',          slot: 'Companion',     effect: 'Get 100% more Upgrade Chips from builds.' },
+  { name: 'Fusion Preservation',  slot: 'Fusion',        effect: 'Keep this droid after Fusion. The Trait then locks.' },
+  { name: 'Golden Splash Refill', slot: 'Companion',     effect: 'Get a Gold Splash every 2 minutes while hitting the Depot.' },
+  { name: 'Lifesteal',            slot: 'Mister Bones',  effect: 'Recover 20% health per elimination.' },
+  { name: 'Blueprint Protector',  slot: 'IG-11 Marshal', effect: 'Other players cannot collect your blueprints.' },
+  { name: 'Fusion Master',        slot: 'D-O',           effect: 'Keep the Companion bonus while working.' },
+  { name: 'Crit Expert',          slot: 'Chopper',       effect: 'Guarantee the first Multi Crit.' },
+  { name: 'Double Crate Chance',  slot: 'R2-D2',         effect: 'Get a 50% chance of two Astromech crates.' },
+  { name: 'Droid Sell Master',    slot: 'C-3PO',         effect: 'Keep the Companion bonus while working.' },
+  { name: 'Upgrade Chip Master',  slot: 'BB-8',          effect: 'Keep the Companion bonus while working.' },
+  { name: 'World Mission Master', slot: 'DJ R-3X',       effect: 'Keep the Companion bonus while working.' },
+  { name: 'Flawless Duplicator',  slot: 'WG-22',         effect: 'Get a blueprint from a Flawless build.' },
+  { name: 'Hyperdrive',           slot: 'CB-23',         effect: 'Triple the CB-23 mission rewards.' },
+  { name: 'Hive Mind Master',     slot: 'Scourge Prime', effect: 'Add 5 to the Hive Mind count.' },
+]
+
+function exclusiveTrait(droidName) {
+  return SPECIAL_TRAITS.find(t => t.slot.toUpperCase() === droidName.toUpperCase()) ?? null
+}
 
 export const SRB_REWARDS = [
   { rb: 12, crystals: 11,  creditMult: 22,   xpMult: 110  },
@@ -79,12 +139,16 @@ export const SRB_REWARDS = [
   { rb: 50, crystals: 904, creditMult: 1808, xpMult: 9040 },
 ]
 
-function Section({ title, children }) {
+// Collapsible so the tab stays short as reference sections accumulate.
+function Section({ title, defaultOpen = false, children }) {
   return (
-    <div className="mb-6">
-      <h3 className="font-orbitron text-xs text-sw-gold tracking-widest uppercase mb-3">{title}</h3>
-      {children}
-    </div>
+    <details open={defaultOpen} className="group mb-3 rounded-lg border border-sw-border bg-sw-surface/40">
+      <summary className="flex items-center justify-between px-3 py-2.5 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+        <h3 className="font-orbitron text-xs text-sw-gold tracking-widest uppercase">{title}</h3>
+        <span className="text-sw-dim text-[10px] font-orbitron transition-transform group-open:rotate-90">▶</span>
+      </summary>
+      <div className="px-3 pb-3">{children}</div>
+    </details>
   )
 }
 
@@ -154,6 +218,7 @@ function ProtocolTable() {
         value={picked}
         onChange={setPicked}
       />
+      <p className="text-[11px] text-sw-dim font-rajdhani mb-2">From: {droid.source}</p>
       <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani">
         <div className="grid grid-cols-3 bg-sw-surface px-3 py-2 text-[10px] font-orbitron tracking-wider">
           <span className={CLASS_COLOR[droid.cls]}>{droid.cls}</span>
@@ -173,12 +238,104 @@ function ProtocolTable() {
 }
 
 // Static game reference: Super Rebirth rewards, upgrade chips and protocol droids.
+function slug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+}
+
+function IconicCard({ droid }) {
+  const trait = exclusiveTrait(droid.name)
+  return (
+    <div className="flex gap-3 p-2.5 rounded-lg bg-sw-void border border-sw-border">
+      <div className="relative w-11 h-11 flex-shrink-0 rounded-lg overflow-hidden flex items-center justify-center
+                      bg-sw-surface border border-amber-400/50 font-orbitron text-[9px] font-bold text-sw-dim">
+        {droid.name.replace(/[^A-Z0-9]/gi, '').slice(0, 3).toUpperCase()}
+        <img src={`/droids/${slug(droid.name)}/base.webp`} alt="" loading="lazy"
+             className="absolute inset-0 w-full h-full object-contain"
+             onError={e => { e.currentTarget.style.display = 'none' }} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-orbitron text-[12px] font-bold text-amber-300">{droid.name}</span>
+          <span className="text-[10px] font-rajdhani font-semibold text-sw-dim">{droid.type}</span>
+          {droid.nova != null && <span className="text-[10px] font-rajdhani font-semibold text-cyan-300">{droid.nova} ✦</span>}
+        </div>
+        <p className="mt-0.5 text-[12px] font-rajdhani leading-snug text-gray-200">{droid.perk}</p>
+        {trait && (
+          <p className="mt-0.5 text-[11px] font-rajdhani leading-snug text-indigo-300">
+            Exclusive trait — {trait.name}: <span className="text-indigo-200">{trait.effect}</span>
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function IconicSection() {
+  return (
+    <>
+      <p className="text-[11px] text-sw-muted font-rajdhani mb-2">
+        Iconic droids give a perk instead of worker income. ✦ is the Nova Shop price in Nova Crystals.
+        After a Super Rebirth, owned iconics are repurchased from the Loadlifter for 1M credits each.
+      </p>
+      <div className="flex flex-col gap-1.5">
+        {ICONIC_DROIDS.map(d => <IconicCard key={d.name} droid={d} />)}
+      </div>
+    </>
+  )
+}
+
+const TRAIT_RARITIES = ['default', 'gold', 'diamond', 'rainbow']
+
+function TraitsSection() {
+  return (
+    <>
+      <p className="text-[11px] text-sw-muted font-rajdhani mb-2">
+        Scan a droid with a Trait Scanner to see its trait. Unlocking a trait costs 3× the droid's blueprint
+        price; the first reroll costs the blueprint price in credits, and each reroll after that costs 25% more.
+        Trait values scale with the trait's own rarity.
+      </p>
+      <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani mb-3">
+        <div className="grid grid-cols-[1fr_repeat(4,2.6rem)] bg-sw-surface px-3 py-2 text-[10px] font-orbitron tracking-wider">
+          <span className="text-sw-muted">Trait</span>
+          <span className="text-right text-gray-400">Def</span>
+          <span className="text-right text-amber-400">Gold</span>
+          <span className="text-right text-cyan-300">Dia</span>
+          <span className="text-right text-pink-400">Rain</span>
+        </div>
+        {TRAITS.map((t, i) => (
+          <div key={t.name} className={`grid grid-cols-[1fr_repeat(4,2.6rem)] items-center px-3 py-2 ${i % 2 === 0 ? 'bg-sw-void' : 'bg-sw-deep'}`}>
+            <span className="pr-2">
+              <span className="block text-white font-semibold leading-tight">{t.name}</span>
+              <span className="block text-[10px] text-sw-dim leading-tight">{t.slot}</span>
+            </span>
+            {t.values.map((v, j) => (
+              <span key={TRAIT_RARITIES[j]} className="text-right text-white tabular-nums">{v}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p className="text-[10px] font-orbitron tracking-widest text-sw-dim uppercase mb-1.5">Special traits</p>
+      <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani">
+        {SPECIAL_TRAITS.map((t, i) => (
+          <div key={t.name} className={`px-3 py-2 ${i % 2 === 0 ? 'bg-sw-void' : 'bg-sw-deep'}`}>
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-white font-semibold">{t.name}</span>
+              <span className="text-[10px] text-sw-dim flex-shrink-0">{t.slot}</span>
+            </div>
+            <p className="text-[11px] text-gray-300 leading-snug">{t.effect}</p>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
 export default function Reference() {
   const [chipMode, setChipMode] = useState('upgrade')
 
   return (
     <div className="p-4">
-      <Section title="Super Rebirth Rewards">
+      <Section title="Super Rebirth Rewards" defaultOpen>
         <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani">
           <div className="grid grid-cols-4 bg-sw-surface px-3 py-2 text-[10px] font-orbitron tracking-wider text-sw-muted">
             <span>Rebirth</span>
@@ -210,6 +367,14 @@ export default function Reference() {
 
       <Section title="Protocol Droids">
         <ProtocolTable />
+      </Section>
+
+      <Section title="Iconic Droids">
+        <IconicSection />
+      </Section>
+
+      <Section title="Droid Traits">
+        <TraitsSection />
       </Section>
     </div>
   )

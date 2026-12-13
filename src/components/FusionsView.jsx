@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { RARITY_ORDER, RARITY_LABEL, RARITY_STYLES } from '../utils/rarity'
 import { FUSION_RECIPES, recipeFor, fusionPortrait } from '../data/fusions'
-import FusionRecipes from './FusionRecipes'
+import FusionRecipes, { ProtocolChip } from './FusionRecipes'
 
 const CLASS_COLOR = {
   Common: 'text-gray-400', Rare: 'text-blue-400', Epic: 'text-purple-400', Legendary: 'text-amber-400', Mythic: 'text-rose-400',
@@ -52,7 +52,10 @@ function OwnedCard({ output, tier, summary, current, onTier, onRemove }) {
       <div className="flex items-center gap-3">
         <Portrait name={output} />
         <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
           <p className="font-orbitron text-[13px] font-bold text-teal-300">{output}</p>
+          {recipe.protocol && <ProtocolChip />}
+        </div>
           <p className={`font-rajdhani text-[13px] ${CLASS_COLOR[recipe.cls]}`}>{recipe.cls}</p>
         </div>
         <TierSelect value={tier} onChange={onTier} label={`${output} tier`} />
@@ -123,6 +126,7 @@ export default function FusionsView({ owned, onOwned, summary, current, suggesti
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-orbitron text-xs font-bold text-white">{s.recipe.output}</span>
                     <span className={`px-1.5 py-0.5 rounded text-[9px] font-orbitron ${RARITY_STYLES[s.tier].badge}`}>{RARITY_LABEL[s.tier]}</span>
+                    {s.recipe.protocol && <ProtocolChip />}
                   </div>
                   <p className="mt-0.5 font-rajdhani text-[13px] leading-snug text-teal-100">
                     Covers {s.droids.map(d => `${d.name} (to R${d.lastStep})`).join(' and ')}. Saves {s.droids.length - 1} slot{s.droids.length > 2 ? 's' : ''}.

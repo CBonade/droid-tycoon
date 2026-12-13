@@ -1221,5 +1221,63 @@
         "base": "/droids/protocol/T_Portrait_TDA_Common.png"
       }
     }
+  ],
+  "iconic": [
+    {
+      "name": "DJ R-3X",
+      "slug": "dj-r-3x",
+      "tiers": {
+        "base": "/droids/T_Portrait_DJR3X_Common.png"
+      }
+    },
+    {
+      "name": "BB-8",
+      "slug": "bb-8",
+      "tiers": {
+        "base": "/droids/T_Portrait_BB8_Common.png"
+      }
+    },
+    {
+      "name": "CB-23",
+      "slug": "cb-23",
+      "tiers": {
+        "base": "/droids/T_Portrait_CB23_Common.png"
+      }
+    },
+    {
+      "name": "R2-D2",
+      "slug": "r2-d2",
+      "tiers": {
+        "base": "/droids/T_Portrait_R2D2_Common.png"
+      }
+    },
+    {
+      "name": "Chopper",
+      "slug": "chopper",
+      "tiers": {
+        "base": "/droids/T_Portrait_Chopper_Common.png"
+      }
+    },
+    {
+      "name": "Mister Bones",
+      "slug": "mister-bones",
+      "tiers": {
+        "base": "/droids/T_Portrait_MisterBones_Common.png"
+      }
+    },
+    {
+      "name": "IG-11 Marshal",
+      "slug": "ig-11-marshal",
+      "tiers": {
+        "base": "/droids/T_Portrait_IG11Marshal_Common.png"
+      }
+    },
+    {
+      "name": "C-3PO",
+      "slug": "c-3po",
+      "tiers": {
+        "base": "/droids/T_Portrait_C3PO.png"
+      }
+    }
   ]
 }
