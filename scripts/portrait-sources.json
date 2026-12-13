@@ -274,6 +274,13 @@
       }
     },
     {
+      "name": "EG-58",
+      "slug": "eg-58",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/eg-58.webp"
+      }
+    },
+    {
       "name": "EGL",
       "slug": "egl",
       "tiers": {
@@ -890,119 +897,328 @@
       "name": "ARM-CORE",
       "slug": "arm-core",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion16_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion16_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion16_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion16_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion16_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion16_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion16_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion16_Stellar.png"
+      }
+    },
+    {
+      "name": "AX-L",
+      "slug": "ax-l",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/ax-l.webp"
       }
     },
     {
       "name": "AXI-POD",
       "slug": "axi-pod",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion04_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion04_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion04_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion04_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion04_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion04_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion04_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion04_Stellar.png"
+      }
+    },
+    {
+      "name": "BI-BIT",
+      "slug": "bi-bit",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/bi-bit.webp"
       }
     },
     {
       "name": "BTL-R",
       "slug": "btl-r",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion17_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion17_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion17_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion17_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion17_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion17_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion17_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion17_Stellar.png"
       }
     },
     {
       "name": "FUS-3",
       "slug": "fus-3",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion05_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion05_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion05_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion05_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion05_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion05_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion05_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion05_Stellar.png"
+      }
+    },
+    {
+      "name": "HV-EE",
+      "slug": "hv-ee",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/hv-ee.webp"
+      }
+    },
+    {
+      "name": "ION PROBE",
+      "slug": "ion-probe",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/ion-probe.webp"
+      }
+    },
+    {
+      "name": "KL-NK",
+      "slug": "kl-nk",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/kl-nk.webp"
+      }
+    },
+    {
+      "name": "LFT-3R",
+      "slug": "lft-3r",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/lft-3r.webp"
       }
     },
     {
       "name": "LOW-MO",
       "slug": "low-mo",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion06_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion06_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion06_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion06_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion06_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion06_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion06_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion06_Stellar.png"
       }
     },
     {
       "name": "LUG-G",
       "slug": "lug-g",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion03_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion03_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion03_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion03_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion03_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion03_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion03_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion03_Stellar.png"
+      }
+    },
+    {
+      "name": "MO-TRO",
+      "slug": "mo-tro",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/mo-tro.webp"
       }
     },
     {
       "name": "N-UL",
       "slug": "n-ul",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion014_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion014_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion014_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion014_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion014_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion014_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion014_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion014_Stellar.png"
       }
     },
     {
       "name": "OPT-AR",
       "slug": "opt-ar",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion15_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion15_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion15_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion15_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion15_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion15_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion15_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion15_Stellar.png"
       }
     },
     {
       "name": "ORB-XL",
       "slug": "orb-xl",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion09_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion09_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion09_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion09_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion09_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion09_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion09_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion09_Stellar.png"
       }
     },
     {
       "name": "QIK-BIT",
       "slug": "qik-bit",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion10_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion10_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion10_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion10_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion10_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion10_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion10_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion10_Stellar.png"
+      }
+    },
+    {
+      "name": "QUAD SENTRY",
+      "slug": "quad-sentry",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/quad-sentry.webp"
       }
     },
     {
       "name": "RIV-3T",
       "slug": "riv-3t",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion02_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion02_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion02_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion02_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion02_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion02_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion02_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion02_Stellar.png"
       }
     },
     {
       "name": "RO-TOR",
       "slug": "ro-tor",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion08_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion08_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion08_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion08_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion08_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion08_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion08_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion08_Stellar.png"
       }
     },
     {
       "name": "SCRP-R",
       "slug": "scrp-r",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion13_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion13_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion13_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion13_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion13_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion13_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion13_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion13_Stellar.png"
+      }
+    },
+    {
+      "name": "SKM-MR",
+      "slug": "skm-mr",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/skm-mr.webp"
       }
     },
     {
       "name": "SRV-O",
       "slug": "srv-o",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion01_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion01_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion01_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion01_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion01_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion01_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion01_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion01_Stellar.png"
+      }
+    },
+    {
+      "name": "STRD-3",
+      "slug": "strd-3",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/strd-3.webp"
+      }
+    },
+    {
+      "name": "TOR-Q",
+      "slug": "tor-q",
+      "tiers": {
+        "base": "https://droidtycoonhelper.com/img/droids/tor-q.webp"
       }
     },
     {
       "name": "WHL-EX",
       "slug": "whl-ex",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion11_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion11_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion11_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion11_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion11_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion11_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion11_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion11_Stellar.png"
       }
     },
     {
       "name": "X-ONK",
       "slug": "x-onk",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion07_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion07_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion07_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion07_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion07_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion07_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion07_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion07_Stellar.png"
       }
     },
     {
       "name": "ZRO-TEC",
       "slug": "zro-tec",
       "tiers": {
-        "base": "/droids/fusion/T_Portrait_Fusion12_Common.png"
+        "base": "/droids/fusion/T_Portrait_Fusion12_Common.png",
+        "gold": "/droids/fusion/rarities/T_Portrait_Fusion12_Gold.png",
+        "diamond": "/droids/fusion/rarities/T_Portrait_Fusion12_Diamond.png",
+        "rainbow": "/droids/fusion/rarities/T_Portrait_Fusion12_Rainbow.png",
+        "beskar": "/droids/fusion/rarities/T_Portrait_Fusion12_Beskar.png",
+        "galactic": "/droids/fusion/rarities/T_Portrait_Fusion12_Galactic.png",
+        "stellar": "/droids/fusion/rarities/T_Portrait_Fusion12_Stellar.png"
+      }
+    }
+  ],
+  "protocol": [
+    {
+      "name": "SA-5",
+      "slug": "sa-5",
+      "tiers": {
+        "base": "/droids/protocol/T_Portrait_SA5_Common.png"
+      }
+    },
+    {
+      "name": "LOM",
+      "slug": "lom",
+      "tiers": {
+        "base": "/droids/protocol/T_Portrait_LOM_Common.png"
+      }
+    },
+    {
+      "name": "PZ",
+      "slug": "pz",
+      "tiers": {
+        "base": "/droids/protocol/T_Portrait_PZ_Common.png"
+      }
+    },
+    {
+      "name": "TDA",
+      "slug": "tda",
+      "tiers": {
+        "base": "/droids/protocol/T_Portrait_TDA_Common.png"
       }
     }
   ]

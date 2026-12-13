@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { RARITY_ORDER, RARITY_LABEL, RARITY_STYLES } from '../utils/rarity'
+import { RARITY_ORDER, RARITY_LABEL, RARITY_STYLES, KYBER_COLORS } from '../utils/rarity'
 
 const DROID_CLASSES = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic']
 const CLASS_SHORT = { Common: 'Com', Rare: 'Rare', Epic: 'Epic', Legendary: 'Leg', Mythic: 'Myth' }
@@ -67,6 +67,16 @@ export const SRB_REWARDS = [
   { rb: 38, crystals: 466, creditMult: 932,  xpMult: 4660 },
   { rb: 39, crystals: 497, creditMult: 994,  xpMult: 4970 },
   { rb: 40, crystals: 529, creditMult: 1058, xpMult: 5290 },
+  { rb: 41, crystals: 562, creditMult: 1124, xpMult: 5620 },
+  { rb: 42, crystals: 596, creditMult: 1192, xpMult: 5960 },
+  { rb: 43, crystals: 631, creditMult: 1262, xpMult: 6310 },
+  { rb: 44, crystals: 667, creditMult: 1334, xpMult: 6670 },
+  { rb: 45, crystals: 704, creditMult: 1408, xpMult: 7040 },
+  { rb: 46, crystals: 742, creditMult: 1484, xpMult: 7420 },
+  { rb: 47, crystals: 781, creditMult: 1562, xpMult: 7810 },
+  { rb: 48, crystals: 821, creditMult: 1642, xpMult: 8210 },
+  { rb: 49, crystals: 862, creditMult: 1724, xpMult: 8620 },
+  { rb: 50, crystals: 904, creditMult: 1808, xpMult: 9040 },
 ]
 
 function Section({ title, children }) {
@@ -150,7 +160,7 @@ function ProtocolTable() {
           <span className="text-right text-sw-gold">CPS</span>
           <span className="text-right text-emerald-400">Crafting</span>
         </div>
-        {RARITY_ORDER.map((tier, i) => (
+        {RARITY_ORDER.filter(t => !KYBER_COLORS.includes(t)).map((tier, i) => (
           <div key={tier} className={`grid grid-cols-3 items-center px-3 py-2 ${i % 2 === 0 ? 'bg-sw-void' : 'bg-sw-deep'}`}>
             <span><TierPill tier={tier} /></span>
             <span className="text-right text-sw-gold tabular-nums">+{(droid.cps * (i + 1)).toLocaleString()}%</span>

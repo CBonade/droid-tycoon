@@ -1,4 +1,4 @@
-import { RARITY_ORDER, RARITY_LABEL } from '../utils/rarity'
+import { RARITY_ORDER, RARITY_LABEL, craftTier } from '../utils/rarity'
 import { fusionPortrait } from '../data/fusions'
 import { portraitUrl } from '../utils/portrait'
 
@@ -51,7 +51,8 @@ function recipeNote(inputs, statusOf) {
 // Expanded detail under a droid card: the tier-up fusion (3 of the tier below → 1 of this tier)
 // and every exclusive recipe this droid is an input to, with each input's status at current progress.
 export default function FusionPanel({ name, rarity, recipes, showTierUp, plan }) {
-  const prev = RARITY_ORDER[RARITY_ORDER.indexOf(rarity) - 1]
+  const crafted = craftTier(rarity)
+  const prev = RARITY_ORDER[RARITY_ORDER.indexOf(crafted) - 1]
 
   return (
     <div className="border-t border-sw-border px-4 pt-3 pb-4 flex flex-col gap-3 bg-sw-deep">
@@ -59,7 +60,8 @@ export default function FusionPanel({ name, rarity, recipes, showTierUp, plan })
         <div className="flex items-center gap-3 px-3 py-2 rounded-lg border border-dashed border-sw-border">
           <span className="font-orbitron text-[9px] tracking-wider text-sw-dim w-12 flex-shrink-0">TIER UP</span>
           <span className="text-[13px] text-gray-200 font-rajdhani">
-            Fuse 3× {RARITY_LABEL[prev]} {name} to get 1× {RARITY_LABEL[rarity]} {name}
+            Fuse 3× {RARITY_LABEL[prev]} {name} to get 1× {RARITY_LABEL[crafted]} {name}
+            {crafted !== rarity && <>, then roll {RARITY_LABEL[rarity]} at the Huyang hologram</>}
           </span>
         </div>
       )}

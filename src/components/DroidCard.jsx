@@ -40,6 +40,9 @@ const RARITY_AVATAR = {
   galactic: 'galactic-badge text-white',
   stellar:  'stellar-badge text-amber-950',
   kyber:    'kyber-badge text-white',
+  'kyber-blue':   'kyber-blue-badge text-white',
+  'kyber-purple': 'kyber-purple-badge text-white',
+  'kyber-yellow': 'kyber-yellow-badge text-amber-950',
 }
 
 function FusionChip({ label }) {

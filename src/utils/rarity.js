@@ -1,4 +1,12 @@
-export const RARITY_ORDER = ['base', 'gold', 'diamond', 'rainbow', 'beskar', 'galactic', 'stellar', 'kyber']
+// Kyber colors rank above plain Kyber (any active color). A higher color is assumed to meet a
+// lower color's requirement, matching gonk.tools' rarity ranks.
+export const RARITY_ORDER = ['base', 'gold', 'diamond', 'rainbow', 'beskar', 'galactic', 'stellar', 'kyber', 'kyber-blue', 'kyber-purple', 'kyber-yellow']
+export const KYBER_COLORS = ['kyber-blue', 'kyber-purple', 'kyber-yellow']
+
+// The crafted tier a rarity sits on: every Kyber color is a Kyber droid with a rolled color
+export function craftTier(rarity) {
+  return rarity.startsWith('kyber') ? 'kyber' : rarity
+}
 
 export function maxRarity(rarities) {
   const best = Math.max(...rarities.map(r => RARITY_ORDER.indexOf(r)))
@@ -14,6 +22,9 @@ export const RARITY_LABEL = {
   galactic: 'Galactic',
   stellar:  'Stellar',
   kyber:    'Kyber',
+  'kyber-blue':   'Blue Kyber',
+  'kyber-purple': 'Purple Kyber',
+  'kyber-yellow': 'Yellow Kyber',
 }
 
 export const RARITY_STYLES = {
@@ -49,6 +60,18 @@ export const RARITY_STYLES = {
     badge: 'kyber-badge text-white font-bold shadow-rarity-kyber',
     glow:  'shadow-rarity-kyber',
   },
+  'kyber-blue': {
+    badge: 'kyber-blue-badge text-white font-bold shadow-rarity-kyber-blue',
+    glow:  'shadow-rarity-kyber-blue',
+  },
+  'kyber-purple': {
+    badge: 'kyber-purple-badge text-white font-bold shadow-rarity-kyber-purple',
+    glow:  'shadow-rarity-kyber-purple',
+  },
+  'kyber-yellow': {
+    badge: 'kyber-yellow-badge text-amber-950 font-bold shadow-rarity-kyber-yellow',
+    glow:  'shadow-rarity-kyber-yellow',
+  },
 }
 
 export const CYCLE_IDENTIFIERS = {
@@ -78,6 +101,9 @@ export const STEP_COSTS = {
   29: '68T',  30: '100T', 31: '150T', 32: '230T',
   33: '345T', 34: '520T', 35: '778T', 36: '1.2Qa',
   37: '2.5Qa', 38: '4.5Qa', 39: '8Qa',  40: '15Qa',
+  41: '25Qa',  42: '42Qa',  43: '70Qa', 44: '115Qa',
+  45: '190Qa', 46: '310Qa', 47: '500Qa', 48: '800Qa',
+  49: '1.3Qi', 50: '2.1Qi',
 }
 
 
@@ -85,7 +111,7 @@ export const MIN_STEP = 1
 // Super Rebirth unlocks once you reach this rebirth level
 export const MIN_SUPER_REBIRTH = 12
 export const MAX_CYCLE = 6
-export const MAX_STEP = 40
+export const MAX_STEP = 50
 export const DEFAULT_TARGET = 20
 
 export const MIN_CURRENT = 0

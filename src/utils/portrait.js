@@ -3,6 +3,6 @@
 export function portraitUrl(imageUrl, tier = 'base') {
   if (!imageUrl) return null
   if (!imageUrl.endsWith('/')) return imageUrl
-  // No Kyber art exists yet — show the Stellar portrait inside the Kyber frame
-  return `${imageUrl}${tier === 'kyber' ? 'stellar' : tier}.webp`
+  // No Kyber art exists yet (any color) — show the Stellar portrait inside the Kyber frame
+  return `${imageUrl}${tier.startsWith('kyber') ? 'stellar' : tier}.webp`
 }

@@ -39,6 +39,9 @@ export default {
         'rarity-galactic': '0 0 10px rgba(168,85,247,0.6)',
         'rarity-stellar':  '0 0 12px rgba(253,230,138,0.6)',
         'rarity-kyber':    '0 0 10px rgba(56,189,248,0.5)',
+        'rarity-kyber-blue':   '0 0 10px rgba(14,165,233,0.65)',
+        'rarity-kyber-purple': '0 0 10px rgba(168,85,247,0.65)',
+        'rarity-kyber-yellow': '0 0 12px rgba(234,179,8,0.65)',
       },
       animation: {
         'rainbow-shift': 'rainbow-shift 3s ease infinite',
