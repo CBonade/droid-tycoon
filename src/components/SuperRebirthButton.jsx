@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { MAX_CYCLE, MIN_SUPER_REBIRTH } from '../utils/rarity'
-import { SRB_REWARDS } from './ReferenceDrawer'
+import { SRB_REWARDS } from './Reference'
 
 export default function SuperRebirthButton({ cycle, current, onSuperRebirth }) {
   const [confirming, setConfirming] = useState(false)
@@ -13,11 +13,11 @@ export default function SuperRebirthButton({ cycle, current, onSuperRebirth }) {
 
   if (confirming) {
     return (
-      <div className="px-4 pb-4">
         <div className="bg-sw-gold/10 border border-sw-gold rounded-xl p-3">
           <p className="font-rajdhani text-sm text-sw-gold-lt text-center">
             Move to <span className="font-bold">Cycle {nextCycle}</span> and reset to Rebirth 0?
           </p>
+          <p className="font-rajdhani text-xs text-sw-dim text-center mt-1">Your fusions list is cleared too.</p>
           <div className="grid grid-cols-2 gap-2 mt-3">
             <button
               onClick={() => setConfirming(false)}
@@ -33,12 +33,10 @@ export default function SuperRebirthButton({ cycle, current, onSuperRebirth }) {
             </button>
           </div>
         </div>
-      </div>
     )
   }
 
   return (
-    <div className="px-4 pb-4">
       <button
         onClick={() => setConfirming(true)}
         disabled={locked}
@@ -58,6 +56,5 @@ export default function SuperRebirthButton({ cycle, current, onSuperRebirth }) {
               : 'Start the next cycle at Rebirth 0'}
         </span>
       </button>
-    </div>
   )
 }

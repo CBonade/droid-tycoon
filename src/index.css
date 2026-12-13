@@ -57,35 +57,9 @@
     background-size: 200% 100%;
     animation: rainbow-shift 4s ease infinite;
   }
-
-  .scanline-header {
-    background:
-      repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(255,255,255,0.015) 2px,
-        rgba(255,255,255,0.015) 4px
-      ),
-      linear-gradient(180deg, #0f0f2e 0%, #0a0a14 100%);
-  }
-
-  .cycle-btn {
-    @apply relative flex flex-col items-center gap-1 px-3 py-2 rounded-lg
-           border border-sw-border bg-sw-surface
-           transition-all duration-200 active:scale-95;
-  }
-
-  .cycle-btn.active {
-    @apply border-sw-gold bg-sw-deep;
-    box-shadow: 0 0 12px rgba(201,168,76,0.35), inset 0 0 20px rgba(201,168,76,0.05);
-  }
 }
 
 @layer utilities {
-  .text-shadow-gold {
-    text-shadow: 0 0 20px rgba(201,168,76,0.6);
-  }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }

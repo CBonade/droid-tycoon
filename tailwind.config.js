@@ -1,13 +1,13 @@
+import { WIDE_QUERY } from './src/utils/wideQuery.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      // Two-pane layout: 700px and up in any orientation (tablets), or 560px and up in landscape
-      // (an unfolded foldable held sideways). An unfolded iPhone Duo held upright is about 669px
-      // wide and gets the single-column layout; phones and folded covers stay below 560px upright.
+      // Two-pane layout query, defined in src/utils/wideQuery.js and shared with useWide()
       screens: {
-        wide: { raw: '(min-width: 700px), (min-width: 560px) and (orientation: landscape)' },
+        wide: { raw: WIDE_QUERY },
       },
       colors: {
         'sw-void':    '#0a0a14',

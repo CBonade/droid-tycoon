@@ -59,7 +59,7 @@ function FusionChip({ label }) {
   )
 }
 
-// view: 'needed' | 'upNext' | 'sell'. Cards open a FusionPanel when the droid has exclusive
+// view: 'needed' | 'upNext' | 'sell' ('upNext' is a single rebirth's droids, on the Plan screen). Cards open a FusionPanel when the droid has exclusive
 // recipes, or (outside Ready to Sell) when a tier-up fusion can reach its required tier.
 export default function DroidCard({ droid, view, expanded, onToggle, plan }) {
   const upNext = view === 'upNext'
@@ -99,9 +99,9 @@ export default function DroidCard({ droid, view, expanded, onToggle, plan }) {
             {chip && <FusionChip label={chip} />}
           </div>
           {upNext ? (
-            <p className="text-[11px] text-sw-dim font-rajdhani mt-0.5">
-              Required for <span className="text-sw-blue">R{droid.step}</span>
-            </p>
+            droid.note
+              ? <p className={`text-[13px] leading-tight font-rajdhani mt-0.5 ${droid.note.cls}`}>{droid.note.text}</p>
+              : <p className="text-[11px] text-sw-dim font-rajdhani mt-0.5">Required for <span className="text-sw-blue">R{droid.step}</span></p>
           ) : (
             <>
               <p className="text-[11px] text-sw-dim font-rajdhani mt-0.5">
@@ -110,6 +110,16 @@ export default function DroidCard({ droid, view, expanded, onToggle, plan }) {
               <p className="text-[11px] text-sw-dim font-rajdhani">
                 Safe to sell: <span className="text-emerald-400">after R{droid.lastStep}</span>
               </p>
+              {droid.ownedTier && (
+                <p className="text-[12px] font-rajdhani font-semibold text-teal-300">
+                  You own a {RARITY_LABEL[droid.ownedTier]} one
+                </p>
+              )}
+              {droid.coveredBy && (
+                <p className="text-[12px] font-rajdhani font-semibold text-teal-300">
+                  Covered by your {RARITY_LABEL[droid.coveredBy.tier]} {droid.coveredBy.by}
+                </p>
+              )}
             </>
           )}
         </div>

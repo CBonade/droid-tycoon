@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { RARITY_ORDER, RARITY_LABEL, RARITY_STYLES, KYBER_COLORS } from '../utils/rarity'
-import FusionRecipes from './FusionRecipes'
 
 const DROID_CLASSES = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic']
 const CLASS_SHORT = { Common: 'Com', Rare: 'Rare', Epic: 'Epic', Legendary: 'Leg', Mythic: 'Myth' }
@@ -173,80 +172,45 @@ function ProtocolTable() {
   )
 }
 
-export default function ReferenceDrawer({ open, onClose }) {
-  let startY = null
+// Static game reference: Super Rebirth rewards, upgrade chips and protocol droids.
+export default function Reference() {
   const [chipMode, setChipMode] = useState('upgrade')
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [open])
-
   return (
-    <div
-      className={`fixed inset-0 z-50 transition-all duration-300 ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
-    >
-      <div className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`} />
-
-      <div
-        onTouchStart={e => { startY = e.touches[0].clientY }}
-        onTouchEnd={e => { if (e.changedTouches[0].clientY - startY > 60) onClose() }}
-        className={`absolute bottom-0 left-0 right-0 max-h-[85vh] bg-sw-deep border-t border-sw-border
-                    rounded-t-2xl flex flex-col transition-transform duration-300 ease-out
-                    ${open ? 'translate-y-0' : 'translate-y-full'}`}
-        style={{ paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
-      >
-        <div className="flex justify-center pt-3 pb-1 flex-shrink-0">
-          <div className="w-10 h-1 rounded-full bg-sw-border" />
-        </div>
-        <div className="px-5 pb-2 flex-shrink-0 flex items-center justify-between">
-          <h2 className="font-orbitron text-base font-bold text-sw-gold tracking-wider">REFERENCE</h2>
-          <button onClick={onClose} className="text-sw-dim font-rajdhani text-sm px-2 py-1">✕ Close</button>
-        </div>
-
-        <div className="overflow-y-auto flex-1 px-5 pb-10">
-
-          <Section title="Fusion Recipes">
-            <FusionRecipes />
-          </Section>
-
-          <Section title="Super Rebirth Rewards">
-            <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani">
-              <div className="grid grid-cols-4 bg-sw-surface px-3 py-2 text-[10px] font-orbitron tracking-wider text-sw-muted">
-                <span>Rebirth</span>
-                <span className="text-center text-cyan-300">Nova ✦</span>
-                <span className="text-center text-sw-gold">Credits</span>
-                <span className="text-center text-emerald-400">XP</span>
-              </div>
-              {SRB_REWARDS.map((row, i) => (
-                <div key={row.rb} className={`grid grid-cols-4 px-3 py-2 ${i % 2 === 0 ? 'bg-sw-void' : 'bg-sw-deep'}`}>
-                  <span className="font-bold text-white">RB{row.rb}</span>
-                  <span className="text-center text-cyan-300">{row.crystals}</span>
-                  <span className="text-center text-sw-gold">+{row.creditMult}%</span>
-                  <span className="text-center text-emerald-400">+{row.xpMult}%</span>
-                </div>
-              ))}
+    <div className="p-4">
+      <Section title="Super Rebirth Rewards">
+        <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani">
+          <div className="grid grid-cols-4 bg-sw-surface px-3 py-2 text-[10px] font-orbitron tracking-wider text-sw-muted">
+            <span>Rebirth</span>
+            <span className="text-center text-cyan-300">Nova ✦</span>
+            <span className="text-center text-sw-gold">Credits</span>
+            <span className="text-center text-emerald-400">XP</span>
+          </div>
+          {SRB_REWARDS.map((row, i) => (
+            <div key={row.rb} className={`grid grid-cols-4 px-3 py-2 ${i % 2 === 0 ? 'bg-sw-void' : 'bg-sw-deep'}`}>
+              <span className="font-bold text-white">RB{row.rb}</span>
+              <span className="text-center text-cyan-300">{row.crystals}</span>
+              <span className="text-center text-sw-gold">+{row.creditMult}%</span>
+              <span className="text-center text-emerald-400">+{row.xpMult}%</span>
             </div>
-          </Section>
-
-          <Section title="Upgrade Chips">
-            <Segmented
-              options={[{ value: 'upgrade', label: 'UPGRADE COST' }, { value: 'sell', label: 'SELL VALUE' }]}
-              value={chipMode}
-              onChange={setChipMode}
-            />
-            {chipMode === 'upgrade'
-              ? <ChipTable data={CHIP_UPGRADE_COSTS} note="Chips to upgrade a droid slot into each tier, from the tier below" />
-              : <ChipTable data={CHIP_SELL_VALUES} note="Chips earned when selling a droid of each tier" />}
-          </Section>
-
-          <Section title="Protocol Droids">
-            <ProtocolTable />
-          </Section>
-
+          ))}
         </div>
-      </div>
+      </Section>
+
+      <Section title="Upgrade Chips">
+        <Segmented
+          options={[{ value: 'upgrade', label: 'UPGRADE COST' }, { value: 'sell', label: 'SELL VALUE' }]}
+          value={chipMode}
+          onChange={setChipMode}
+        />
+        {chipMode === 'upgrade'
+          ? <ChipTable data={CHIP_UPGRADE_COSTS} note="Chips to upgrade a droid slot into each tier, from the tier below" />
+          : <ChipTable data={CHIP_SELL_VALUES} note="Chips earned when selling a droid of each tier" />}
+      </Section>
+
+      <Section title="Protocol Droids">
+        <ProtocolTable />
+      </Section>
     </div>
   )
 }
