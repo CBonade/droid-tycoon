@@ -32,11 +32,11 @@ All tables are prefixed `droid_tycoon_` to avoid collisions with sprite-tracker.
 
 **`droid_tycoon_droids`**: `id`, `name` (unique), `image_url` (nullable)
 
-**`droid_tycoon_requirements`**: `id`, `cycle` (1–6), `step` (1–40), `droid_id` → droids, `rarity` (base/gold/diamond/rainbow/beskar/galactic/stellar/kyber)
+**`droid_tycoon_requirements`**: `id`, `cycle` (1–6), `step` (1–50), `droid_id` → droids, `rarity` (base/gold/diamond/rainbow/beskar/galactic/stellar/kyber/kyber-blue/kyber-purple/kyber-yellow)
 
 All three ranges are enforced by CHECK constraints (`droid_tycoon_requirements_cycle_check`, `droid_tycoon_requirements_step_check`, `droid_tycoon_requirements_rarity_check`), so a new cycle, step range, or tier needs a constraint change in the live DB (and in `supabase/schema.sql`) before rows can be inserted.
 
-Steps 36–40 are all Kyber requirements. Kyber has four in-game colors (Inactive/Green/Blue/Purple); any of them satisfies a requirement, so the app models Kyber as one tier.
+Steps 36–50 are Kyber requirements. A Kyber droid's color (Green/Blue/Purple/Yellow) is rolled at the Huyang hologram; an inactive Kyber counts for nothing. Plain `kyber` means any active color. From Rebirth 43 some requirements name a color (`kyber-blue`, `kyber-purple`, `kyber-yellow`), ranked in that order above plain Kyber; the app assumes a higher color meets a lower color's requirement (gonk.tools ranks them the same way). `craftTier()` in `rarity.js` maps every color back to `kyber`.
 
 No auth — both tables have RLS enabled with a public SELECT policy.
 
@@ -52,7 +52,7 @@ No auth — both tables have RLS enabled with a public SELECT policy.
 ## How the app works
 
 - **Cycle picker** (1–`MAX_CYCLE`, currently 6): identifies which Super Rebirth cycle the user is in by matching their Rebirth 1 droid trio against `CYCLE_IDENTIFIERS` in `src/utils/rarity.js`. Cycles 2, 5 and 6 share the same Rebirth 1 trio (ID10/MOUSE/GONK) — `CYCLE_TIEBREAKERS` supplies a distinguishing Rebirth 2 droid shown on those three buttons. Requirements are fetched per cycle; the fetch ignores replies for a cycle that is no longer selected, so a slow earlier request can't overwrite the current cycle's list
-- **Target stepper**: the Super Rebirth step the user is planning toward (min 1, max 40 currently, `MAX_STEP` in `rarity.js`). Displays the credits required at that step from `STEP_COSTS`
+- **Target stepper**: the Super Rebirth step the user is planning toward (min 1, max 50 currently, `MAX_STEP` in `rarity.js`). Displays the credits required at that step from `STEP_COSTS`
 - **Current stepper**: the step the user is *actually* at right now (separate from target) — min 0, same max as target
 - **Super Rebirth button** (under the Current stepper): unlocks at `MIN_SUPER_REBIRTH` (Rebirth 12, where Super Rebirth rewards start). Tap, then Confirm, to move to the next cycle (cycle 6 wraps to 1) at Rebirth 0; Target is kept. Shows the reward for super-rebirthing at the current level, from `SRB_REWARDS` in `ReferenceDrawer.jsx`
 - **Droid list**: computed from `droid_tycoon_requirements` filtered to `step <= target`, grouped per droid. Each droid shows its first-appearance step, its highest rarity needed up to the target, and its last-needed step (the "safe to sell" point)
@@ -64,11 +64,12 @@ No auth — both tables have RLS enabled with a public SELECT policy.
 - **Portraits** follow the tier the card is about: Still Needed and Ready to Sell show the droid's highest needed tier (matching the badge); Up Next shows the tier that step requires. Kyber cards show the Stellar portrait (no Kyber art exists yet). See "Droid portraits" below.
 - **Fusion panel** (tap a card): cards expand to show
   - a **Tier up** line — "Fuse 3× <tier below> X to get 1× <tier> X" (Still Needed and Up Next only, for any tier above base);
-  - every **exclusive fusion recipe** the droid is an input to, with each input tagged by its status at current progress: *Need to R<n>* (still required), *Sellable*, or *Not in plan* (outside the Target range). A note under each recipe says whether every input is sellable (fuse instead of selling), whether fusing would consume a still-needed droid, or which inputs aren't in the plan.
+  - every **exclusive fusion recipe** the droid is an input to, with each input tagged by its status at current progress: *Need to R<n>* (still required), *Sellable*, or *Not in plan* (outside the Target range). A note under each recipe says whether every input is sellable (fuse instead of selling), which inputs aren't in the plan, or, when an input is still needed, the tier the fused droid must reach to keep counting for it. A fusion droid counts toward rebirth requirements for each of its inputs at its own tier or lower (a repeated input counts once), so fusing a still-needed droid at a high enough tier is safe.
+  - a **Fuse** line on cards for fusion droids that are themselves requirements (Rebirth 41 on): the recipe and the tier its inputs need (Still Needed and Up Next only).
   - Recipe inputs carry a teal **FUSION** chip (**FUSION ×N** for multiple recipes; **FUSION INPUT** on Ready to Sell). On Ready to Sell only recipe inputs expand. Status is computed from all requirements up to Target, independent of the search box.
-  - Recipes live in `src/data/fusions.js` (`FUSION_RECIPES`). Fusion-only droids are never rebirth requirements, so they are not in the database; their portraits are at `/droids/<slug>/base.webp`.
-- **Reference Drawer** (swipe-up panel, opened via the header's REF button) — static lookup tables, not tied to any specific droid or DB row (see "Reference data" below)
-- **Wide layout** (Tailwind `wide:` screen, 560px and up — unfolded foldables such as the iPhone Duo, and tablets): controls and a **Roadmap** (`Roadmap.jsx`: every rebirth from the next one up to Target, with its droids and tiers) on the left, the droid list on the right, each pane scrolling on its own. Below 560px (phones, a foldable's cover screen) the app is the single-column phone layout and the Roadmap is hidden. The breakpoint sits between the widest phones (about 440pt) and the iPhone Duo's open screen (about 626pt, estimated from Apple's 1878px width at 3x). Layout follows width only, so folding or unfolding resizes in place without losing state
+  - Recipes live in `src/data/fusions.js` (`FUSION_RECIPES`). Fusion droids that are rebirth requirements (Rebirth 41 on) are also in the database; the rest exist only in `fusions.js`. Every fusion droid's base portrait is at `/droids/<slug>/base.webp`.
+- **Reference Drawer** (swipe-up panel, opened via the header's REF button) — static lookup tables, not tied to any specific droid or DB row (see "Reference data" below). First section is **Fusion Recipes** (`FusionRecipes.jsx`): every recipe in `FUSION_RECIPES`, with a search that matches the output or any input, a class filter, and sort by class or name
+- **Wide layout** (Tailwind `wide:` screen: 700px and up in any orientation, or 560px and up in landscape): controls and a **Roadmap** (`Roadmap.jsx`: every rebirth from the next one up to Target, with its droids and tiers) on the left, the droid list on the right, each pane scrolling on its own. Everything else is the single-column phone layout with the Roadmap hidden: phones, the iPhone Duo's cover screen held upright (382–466pt), and the Duo's open screen held upright (about 669pt wide per WebKit's Safari 27.1 viewport table), where a split made the cycle buttons fill half the column. The open screen held sideways (about 951pt) gets the split. Layout follows the viewport only, so folding, unfolding or rotating resizes in place without losing state. The root container and the drawer pad by the left/right safe-area insets, since the Duo's cover screen puts the status bar in a column on the right in a home-screen web app. Web content can't use the strip on the right of the Duo's screens that iOS reserves for controls (Safari 27.1 doesn't extend pages under it)
 - State (cycle, target, current) lives in URL params (`?cycle=2&target=20&current=14`) + localStorage (`dt_` prefix) — no login required, links are shareable
 
 ## Reference data (chip economy, Super Rebirth rewards, protocol droids)
@@ -86,11 +87,11 @@ All of this lives hardcoded in `src/components/ReferenceDrawer.jsx` — it is ge
 
 ## Droid portraits
 
-Portraits are **self-hosted** WebP files, one folder per droid and one file per tier: `public/droids/<slug>/<tier>.webp` (slug = droid name lowercased, runs of non-alphanumerics → `-`, e.g. `DRK-1 PROBE` → `drk-1-probe`; tiers `base` … `stellar`). EG-58 has no art on gonk.tools yet, so its cards show initials. There is no Kyber art yet; `portraitUrl()` in `src/utils/portrait.js` serves the Stellar file for Kyber.
+Portraits are **self-hosted** WebP files, one folder per droid and one file per tier: `public/droids/<slug>/<tier>.webp` (slug = droid name lowercased, runs of non-alphanumerics → `-`, e.g. `DRK-1 PROBE` → `drk-1-probe`; tiers `base` … `stellar`). Droids gonk.tools has no art for yet (EG-58 and the fusion droids added in v1.42) have a base portrait only, from droidtycoonhelper.com, and their `image_url` is that single file. There is no Kyber art yet; `portraitUrl()` in `src/utils/portrait.js` serves the Stellar file for Kyber and every Kyber color.
 
 `image_url` in `droid_tycoon_droids` holds either the folder (`/droids/<slug>/`, trailing slash — `portraitUrl()` appends `<tier>.webp`) or a single image URL used for every tier.
 
-All art comes from [gonk.tools](https://gonk.tools/wiki). `npm run fetch-portraits` downloads every tier listed in `scripts/portrait-sources.json` (droid → gonk.tools image path per tier, plus the fusion-only droids' base portraits) and writes 256px WebP. To add a droid: add its entry to that JSON, run the script, commit the files, then
+All art comes from [gonk.tools](https://gonk.tools/wiki). `npm run fetch-portraits` downloads every tier listed in `scripts/portrait-sources.json` (`droids`, `fusions` and `protocol`: name → image path per tier; a path is on gonk.tools unless it's a full URL) and writes 256px WebP. To add a droid: add its entry to that JSON, run the script, commit the files, then
 
 ```sql
 UPDATE droid_tycoon_droids SET image_url = '/droids/<slug>/' WHERE name = '<name>';
