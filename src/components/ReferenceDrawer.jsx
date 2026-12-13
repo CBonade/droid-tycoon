@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { RARITY_ORDER, RARITY_LABEL, RARITY_STYLES, KYBER_COLORS } from '../utils/rarity'
+import FusionRecipes from './FusionRecipes'
 
 const DROID_CLASSES = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic']
 const CLASS_SHORT = { Common: 'Com', Rare: 'Rare', Epic: 'Epic', Legendary: 'Leg', Mythic: 'Myth' }
@@ -204,6 +205,10 @@ export default function ReferenceDrawer({ open, onClose }) {
         </div>
 
         <div className="overflow-y-auto flex-1 px-5 pb-10">
+
+          <Section title="Fusion Recipes">
+            <FusionRecipes />
+          </Section>
 
           <Section title="Super Rebirth Rewards">
             <div className="rounded-lg border border-sw-border overflow-hidden text-xs font-rajdhani">

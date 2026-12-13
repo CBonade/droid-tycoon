@@ -1,7 +1,9 @@
 // Exclusive fusion recipes: three crafted droids in, one fusion-only droid out.
 // Input names match droid_tycoon_droids.name. Input order doesn't matter in-game;
 // a repeated name means that many copies. The output takes the lowest input tier.
-// Fusion-only droids are never rebirth requirements, so they live here, not in the database.
+// A fusion droid at a tier also counts toward a rebirth requirement for each of its inputs at
+// that tier or below (a repeated input counts once). Some fusion droids are rebirth requirements
+// themselves from Rebirth 41 on, so those are also in the database.
 export const FUSION_RECIPES = [
   { output: 'WHL-EX',   cls: 'Rare',      inputs: ['MOUSE', 'MOUSE', 'ARG'] },
   { output: 'ZRO-TEC',  cls: 'Rare',      inputs: ['ID10', 'ID10', '2BB'] },
@@ -20,10 +22,27 @@ export const FUSION_RECIPES = [
   { output: 'AXI-POD',  cls: 'Mythic',    inputs: ['BDX EXPLORER', 'R7', 'RIC'] },
   { output: 'SRV-O',    cls: 'Mythic',    inputs: ['B1 HEAVY', 'B1 HEAVY', 'RIC-1200'] },
   { output: 'X-ONK',    cls: 'Mythic',    inputs: ['GONK', 'KX', 'KX'] },
+  { output: 'LFT-3R',      cls: 'Common',    inputs: ['IMPERIAL PROBE', 'IMPERIAL PROBE', 'GONK'] },
+  { output: 'ION PROBE',   cls: 'Common',    inputs: ['MOUSE', 'MOUSE', 'ID10'] },
+  { output: 'QUAD SENTRY', cls: 'Common',    inputs: ['R5', 'R5', 'ID10'] },
+  { output: 'BI-BIT',   cls: 'Epic',      inputs: ['R9', 'R9', 'EGL'] },
+  { output: 'STRD-3',   cls: 'Epic',      inputs: ['SENATE HOVERCAM', 'SENATE HOVERCAM', 'MPH'] },
+  { output: 'HV-EE',    cls: 'Legendary', inputs: ['BB9', 'BB9', 'JO9-4MN'] },
+  { output: 'TOR-Q',    cls: 'Legendary', inputs: ['KT', 'KT', 'B2-RP'] },
+  { output: 'AX-L',     cls: 'Mythic',    inputs: ['IG', 'IG', 'MPH'] },
+  { output: 'MO-TRO',   cls: 'Mythic',    inputs: ['A-LT', 'A-LT', 'ECG'] },
+  { output: 'KL-NK',    cls: 'Mythic',    inputs: ['PZ', 'PZ', 'RIC'] },
+  { output: 'SKM-MR',   cls: 'Mythic',    inputs: ['A-LT', 'A-LT', 'SNOW MOUSE'] },
 ]
+
+export const FUSION_CLASSES = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic']
 
 export function recipesUsing(name) {
   return FUSION_RECIPES.filter(r => r.inputs.includes(name))
+}
+
+export function recipeFor(output) {
+  return FUSION_RECIPES.find(r => r.output === output) ?? null
 }
 
 export function fusionPortrait(output) {

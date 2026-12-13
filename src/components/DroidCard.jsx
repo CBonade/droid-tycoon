@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { RARITY_LABEL, RARITY_STYLES } from '../utils/rarity'
 import { portraitUrl } from '../utils/portrait'
-import { recipesUsing } from '../data/fusions'
+import { recipesUsing, recipeFor } from '../data/fusions'
 import FusionPanel from './FusionPanel'
 
 function initials(name) {
@@ -69,7 +69,8 @@ export default function DroidCard({ droid, view, expanded, onToggle, plan }) {
 
   const recipes = recipesUsing(name)
   const showTierUp = view !== 'sell' && rarity !== 'base'
-  const expandable = recipes.length > 0 || showTierUp
+  const madeFrom = view !== 'sell' ? recipeFor(name) : null
+  const expandable = recipes.length > 0 || showTierUp || !!madeFrom
   const open = expandable && expanded
   const chip = recipes.length === 0 ? null
     : view === 'sell' ? 'FUSION INPUT'
@@ -127,7 +128,7 @@ export default function DroidCard({ droid, view, expanded, onToggle, plan }) {
         </div>
       </Row>
 
-      {open && <FusionPanel name={name} rarity={rarity} recipes={recipes} showTierUp={showTierUp} plan={plan} />}
+      {open && <FusionPanel name={name} rarity={rarity} recipes={recipes} madeFrom={madeFrom} showTierUp={showTierUp} plan={plan} />}
     </div>
   )
 }

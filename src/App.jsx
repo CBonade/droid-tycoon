@@ -70,15 +70,18 @@ function computeDroidList(allRequirements, target, sort, search) {
 // Each droid's status at current progress, for fusion recipe inputs (independent of search/sort).
 function computePlan(allRequirements, target, current, droidImages) {
   const lastStep = new Map()
+  const tierAhead = new Map() // highest tier still required after current progress
   for (const req of allRequirements) {
     if (req.step > target) continue
-    lastStep.set(req.droid.name, Math.max(lastStep.get(req.droid.name) ?? 0, req.step))
+    const name = req.droid.name
+    lastStep.set(name, Math.max(lastStep.get(name) ?? 0, req.step))
+    if (req.step > current) tierAhead.set(name, Math.max(tierAhead.get(name) ?? 0, RARITY_ORDER.indexOf(req.rarity)))
   }
   return {
     statusOf(name) {
       const until = lastStep.get(name)
       if (until == null) return { kind: 'none' }
-      return until > current ? { kind: 'needed', until } : { kind: 'sellable' }
+      return until > current ? { kind: 'needed', until, tier: RARITY_ORDER[tierAhead.get(name)] } : { kind: 'sellable' }
     },
     imageOf: name => droidImages.get(name) ?? null,
   }

@@ -3,6 +3,7 @@ import { fusionPortrait } from '../data/fusions'
 import { portraitUrl } from '../utils/portrait'
 
 const CLASS_COLOR = {
+  Common:    'text-gray-400',
   Rare:      'text-blue-400',
   Epic:      'text-purple-400',
   Legendary: 'text-amber-400',
@@ -32,25 +33,27 @@ function Tile({ name, src, ring }) {
   )
 }
 
-function recipeNote(inputs, statusOf) {
+// A fused droid counts toward each input's requirements at its tier, so fusing a still-needed
+// input is fine as long as the output's tier (the lowest input tier) meets what's still required.
+function recipeNote(output, inputs, statusOf) {
   const unique = [...new Set(inputs)]
   const needed  = unique.filter(n => statusOf(n).kind === 'needed')
   const missing = unique.filter(n => statusOf(n).kind === 'none')
-
   if (!needed.length && !missing.length) {
     return { text: 'Every input is sellable now. Fuse these instead of selling them.', cls: 'text-emerald-400 font-semibold' }
   }
   if (needed.length) {
-    let text = `Fusing uses up ${needed.map(n => `${n} (needed to R${statusOf(n).until})`).join(', ')}. Wait until after that step.`
+    const tier = RARITY_ORDER[Math.max(...needed.map(n => RARITY_ORDER.indexOf(statusOf(n).tier)))]
+    let text = `Safe to fuse: a ${RARITY_LABEL[tier]} or higher ${output} still counts as ${needed.map(n => `${n} (needed to R${statusOf(n).until})`).join(' and ')}.`
     if (missing.length) text += ` Also needs ${missing.join(', ')}.`
-    return { text, cls: 'text-amber-400' }
+    return { text, cls: 'text-teal-300' }
   }
   return { text: `Also needs ${missing.join(', ')}, which ${missing.length > 1 ? 'are' : 'is'} not in your plan.`, cls: 'text-sw-dim' }
 }
 
 // Expanded detail under a droid card: the tier-up fusion (3 of the tier below → 1 of this tier)
 // and every exclusive recipe this droid is an input to, with each input's status at current progress.
-export default function FusionPanel({ name, rarity, recipes, showTierUp, plan }) {
+export default function FusionPanel({ name, rarity, recipes, madeFrom, showTierUp, plan }) {
   const crafted = craftTier(rarity)
   const prev = RARITY_ORDER[RARITY_ORDER.indexOf(crafted) - 1]
 
@@ -66,6 +69,15 @@ export default function FusionPanel({ name, rarity, recipes, showTierUp, plan })
         </div>
       )}
 
+      {madeFrom && (
+        <div className="flex items-center gap-3 px-3 py-2 rounded-lg border border-dashed border-teal-500/60">
+          <span className="font-orbitron text-[9px] tracking-wider text-teal-300 w-12 flex-shrink-0">FUSE</span>
+          <span className="text-[13px] text-gray-200 font-rajdhani">
+            {madeFrom.inputs.join(' + ')} at {RARITY_LABEL[craftTier(rarity)]} or higher makes a {RARITY_LABEL[craftTier(rarity)]} {name}
+          </span>
+        </div>
+      )}
+
       {recipes.length > 0 && (
         <p className="font-orbitron text-[10px] tracking-widest text-teal-300">
           {recipes.length === 1 ? 'FUSION RECIPE' : `FUSION RECIPES · ${recipes.length}`}
@@ -73,7 +85,7 @@ export default function FusionPanel({ name, rarity, recipes, showTierUp, plan })
       )}
 
       {recipes.map(r => {
-        const note = recipeNote(r.inputs, plan.statusOf)
+        const note = recipeNote(r.output, r.inputs, plan.statusOf)
         return (
           <div key={r.output} className="flex flex-col gap-2 p-2.5 rounded-lg bg-sw-surface border border-sw-border">
             <div className="flex items-start gap-1">
